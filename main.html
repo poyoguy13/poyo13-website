@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poyo Guy!</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@500;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+.floating-logo{
+    position:absolute;
+    left:50%;
+    top:160px;
+    transform:translateX(-50%);
+    z-index:100;
+    pointer-events:none;
+}
+
+.floating-logo img{
+    width:500px;
+    filter:
+        drop-shadow(0 0 8px rgba(0,0,0,.6))
+        drop-shadow(0 0 12px white);
+}
+
+@media(max-width:800px){
+    .floating-logo{
+        top:130px;
+    }
+
+    .floating-logo img{
+        width:300px;
+    }
+}
+
+body{
+  min-height:100vh;
+  font-family:'Fredoka', sans-serif;
+  color:white;
+  background:
+    radial-gradient(circle at 10% 20%, #00ffd5 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 30%, #ff2f7d 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 80%, #b000ff 0 4px, transparent 5px),
+    linear-gradient(135deg, #070014, #16004f 45%, #05000d);
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg width='140' height='140' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='20' y='60' font-size='55' fill='%2300ffd5'%3E★%3C/text%3E%3Ctext x='80' y='120' font-size='45' fill='%23ff2f7d'%3E★%3C/text%3E%3Ctext x='100' y='45' font-size='32' fill='%238200ff'%3E★%3C/text%3E%3C/svg%3E");
+  opacity:.45;
+  pointer-events:none;
+  animation:moveBg 18s linear infinite;
+  z-index:-1;
+}
+
+@keyframes moveBg{
+  from{background-position:0 0;}
+  to{background-position:300px 200px;}
+}
+
+/* INTRO */
+.intro-logo{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  pointer-events:none;
+  animation:introBgFade 1s ease forwards;
+  animation-delay:3s;
+}
+
+.intro-main{
+  position:absolute;
+  width:520px;
+  max-width:85%;
+  border:5px solid white;
+  box-shadow:0 0 25px #00ffd5, 10px 10px 0 #ff2f7d;
+  animation:mainImageIntroPC 4s ease forwards;
+}
+
+@keyframes mainImageIntroPC{
+  0%{
+    transform:translateX(-120vw) scale(1);
+    opacity:0;
+  }
+
+  35%,70%{
+    transform:translateX(0) scale(1);
+    opacity:1;
+  }
+
+  100%{
+    transform:translate(-42vw,38vh) scale(.25);
+    opacity:1;
+  }
+}
+
+@keyframes introBgFade{
+  to{
+    background:rgba(0,0,0,0);
+  }
+}
+
+/* BANNER OC */
+.oc-banner{
+  width:100%;
+  height:520px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:6px solid #00ffd5;
+  box-shadow:0 10px 0 #ff2f7d;
+  z-index:1;
+}
+
+.oc-banner img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  filter:saturate(1.25) contrast(1.08);
+}
+
+.oc-banner::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,.05), rgba(0,0,0,.65)),
+    radial-gradient(circle at 20% 30%, rgba(0,255,213,.25), transparent 35%),
+    radial-gradient(circle at 80% 20%, rgba(255,47,125,.25), transparent 35%);
+  pointer-events:none;
+}
+
+.wrapper{
+  width:min(1100px, 94%);
+  margin:40px auto 30px;
+  position:relative;
+  z-index:2;
+}
+
+.topbar{
+  background:#050505;
+  border:4px solid #00ffd5;
+  box-shadow:8px 8px 0 #ff2f7d;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:35px;
+}
+
+.logo{
+  font-family:'Press Start 2P', monospace;
+  color:#ff2f7d;
+  text-shadow:3px 3px 0 #00ffd5;
+  font-size:22px;
+}
+
+.links a{
+  color:white;
+  text-decoration:none;
+  background:#27008b;
+  border:2px solid #00ffd5;
+  padding:8px 12px;
+  margin-left:8px;
+  transition:.25s;
+}
+
+.links a:hover{
+  background:#ff2f7d;
+  color:#050505;
+}
+
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:25px;
+  align-items:center;
+}
+
+.card{
+  background:rgba(5,5,5,.9);
+  border:4px solid white;
+  box-shadow:10px 10px 0 #3300ff;
+  padding:18px;
+  position:relative;
+}
+
+.card::after{
+  content:"★";
+  position:absolute;
+  right:-25px;
+  top:-30px;
+  font-size:60px;
+  color:#00ffd5;
+  text-shadow:4px 4px 0 #ff2f7d;
+}
+
+.profile-img{
+  width:100%;
+  display:block;
+  border:4px solid #ff2f7d;
+  box-shadow:8px 8px 0 #00ffd5;
+}
+
+h1{
+  font-family:'Press Start 2P', monospace;
+  color:#00ffd5;
+  text-shadow:4px 4px 0 #ff2f7d;
+  font-size:34px;
+  line-height:1.4;
+  margin-bottom:20px;
+}
+
+h2{
+  font-family:'Press Start 2P', monospace;
+  color:#ff7890;
+  font-size:18px;
+  margin-bottom:12px;
+}
+
+p{
+  font-size:20px;
+  line-height:1.5;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:18px;
+  padding:13px 18px;
+  background:#00ffd5;
+  color:#050505;
+  border:3px solid white;
+  box-shadow:5px 5px 0 #ff2f7d;
+  text-decoration:none;
+  font-weight:700;
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:translate(3px,3px);
+  box-shadow:2px 2px 0 #ff2f7d;
+}
+
+.section{
+  margin-top:45px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.art{
+  background:#050505;
+  border:4px solid #00ffd5;
+  padding:10px;
+  box-shadow:7px 7px 0 #7b00ff;
+}
+
+.art img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border:3px solid white;
+}
+
+.tag{
+  display:inline-block;
+  background:#ff2f7d;
+  color:white;
+  padding:6px 10px;
+  margin:5px 4px 0 0;
+  border:2px solid white;
+}
+
+.window-title{
+  background:#ff2f7d;
+  color:#050505;
+  font-family:'Press Start 2P', monospace;
+  padding:8px;
+  margin:-18px -18px 15px -18px;
+  border-bottom:4px solid white;
+  font-size:13px;
+}
+
+footer{
+  margin-top:45px;
+  text-align:center;
+  background:#050505;
+  border:4px solid #ff2f7d;
+  padding:20px;
+  box-shadow:8px 8px 0 #00ffd5;
+}
+
+.floating-star{
+  position:absolute;
+  font-size:45px;
+  color:#ff2f7d;
+  animation:float 3s ease-in-out infinite alternate;
+}
+
+.s1{
+  top:120px;
+  left:-30px;
+}
+
+.s2{
+  top:500px;
+  right:-20px;
+  color:#00ffd5;
+}
+
+.s3{
+  top:780px;
+  left:40px;
+  color:#7b00ff;
+}
+
+@keyframes float{
+  from{
+    transform:translateY(0) rotate(0deg);
+  }
+  to{
+    transform:translateY(-18px) rotate(12deg);
+  }
+}
+
+@media(max-width:800px){
+  body{
+    overflow-x:hidden;
+  }
+
+  .oc-banner{
+    height:360px;
+  }
+
+  .intro-main{
+    width:78vw;
+    max-width:340px;
+    animation:mainImageIntroMobile 4s ease forwards;
+  }
+
+  @keyframes mainImageIntroMobile{
+    0%{
+      transform:translateX(-120vw) scale(1);
+      opacity:0;
+    }
+
+    35%,70%{
+      transform:translateX(0) scale(1);
+      opacity:1;
+    }
+
+    100%{
+      transform:translate(-35vw,42vh) scale(.28);
+      opacity:1;
+    }
+  }
+
+  .wrapper{
+    width:92%;
+    margin-top:30px;
+  }
+
+  .hero{
+    grid-template-columns:1fr;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .topbar{
+    flex-direction:column;
+    gap:15px;
+    text-align:center;
+  }
+
+  .links{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+  }
+
+  .links a{
+    margin-left:0;
+    font-size:14px;
+  }
+
+  h1{
+    font-size:22px;
+  }
+
+  h2{
+    font-size:15px;
+  }
+
+  p{
+    font-size:18px;
+  }
+
+  .card::after{
+    right:-10px;
+    top:-25px;
+    font-size:45px;
+  }
+
+  .floating-star{
+    display:none;
+  }
+}
+
+/* MARCA DE AGUA */
+
+.watermark{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    z-index:9999;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:10px 14px;
+
+    border:2px solid rgba(255,255,255,.35);
+    border-radius:999px;
+
+    background:rgba(245,241,232,.78);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    color:#333;
+    text-decoration:none;
+    font-size:.85rem;
+    line-height:1.15;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+    transition:.25s;
+}
+
+.watermark img{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #444;
+}
+
+.watermark:hover{
+    transform:scale(1.05) rotate(-2deg);
+}
+
+@media (max-width:600px){
+
+    .watermark{
+        right:12px;
+        bottom:12px;
+        padding:8px 12px;
+        font-size:.75rem;
+    }
+
+    .watermark img{
+        width:32px;
+        height:32px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="intro-logo">
+  <img class="intro-main" src="ImagenPrincipal.jpg" alt="Imagen principal">
+</div>
+
+<section class="oc-banner">
+  <img src="ImagenOc.jpg" alt="OC banner">
+</section>
+
+<div class="floating-logo">
+    <img src="PoyoGuyLogo.png" alt="Poyo Logo">
+</div>
+
+<div class="wrapper">
+
+  <div class="floating-star s1">★</div>
+  <div class="floating-star s2">✦</div>
+  <div class="floating-star s3">★</div>
+
+  <header class="topbar">
+    <div class="logo">Poyo Guy! (Open comissión)</div>
+    <nav class="links">
+      <a href="#about">Sobre mí</a>
+      <a href="#gallery">Dibujitos</a>
+      <a href="#commissions">Comisiones</a>
+      <a href="#links">Links</a>
+    </nav>
+  </header>
+
+  <section class="section card" id="terms">
+    <div class="window-title">TÉRMINOS Y CONDICIONES</div>
+    <h2>TERMINOS Y CONDICIONES!!!</h2>
+    <p>◇Se debe realizar con antelación el Pago completo para iniciar el trabajo.</p>
+    <p>◇A la hora de encargar un dibujo siempre llegar con referencias de todo lo que desee (personaje, poses, ropa, etc)</p>
+    <p>También debe dar una breve información sobre el personaje.</p>
+    <p>◇NO se realizarán modificaciones en el dibujo una vez el lineart este hecho. (NO insista)</p>
+    <p>◇Máximo de 4 modificaciones en el boceto. Por cada modificación extra se agregara un cargo adicional de 50 centavos.</p>
+    <p>◇Personajes adicionales +$2usd.</p>
+    <p>◇Si el trabajo no se entrega se reembolsará el dinero.</p>
+    <p>◇Si se cancela el dibujo después de que el trabajo esté terminado, NO se le reembolsará nada.</p>
+    <p>◇En caso de cancelación en medio del proyecto solo se reembolsará un 50%.</p>
+    <p>Nota a mis futuros clientes: Gracias por la oportunidad, LO ADORO.</p>
+  </section>
+
+  <section class="hero" id="about">
+    <div class="card">
+      <div class="window-title">PROFILE.EXE</div>
+      <img class="profile-img" src="artist-main.png" alt="Artist character">
+    </div>
+
+    <div class="card">
+      <div class="window-title">¿QUIÉN SOY?</div>
+      <h1>SOY POYO</h1>
+      <p>Soy Poyo, una Dibujante Argentina de 21 años a la que le fascina retratar la imaginación.</p>
+      <p>Soy una persona extremadamente amable pero que es muy seca a la hora de hablar por chat.</p>
+      <p>Adoro dibujar en mi tiempo libre, espero disfrutes mi trabajo.</p>
+      <a class="btn" href="#gallery">Ver galeria</a>
+    </div>
+  </section>
+
+  <section class="section card">
+    <div class="window-title">¿POR QUE DIBUJO?</div>
+    <h2>¿Por que DIBUJO?</h2>
+    <p>Empezo como un Hobby a mis 7 años, solía hacerme muñecas de papel en el colegio, no era algo muy seria hasta que cumpli mis 13 años, en ese tiempo me dio una obsesión con Sonic el erizo y desde ese punto empecé a dibujar mas seriamente.</p>
+    <p>Empecé a replicar dibujos y como muchos cree mi SonicSona, de apoco conoci series Web en Internet que me influyeron a seguir el arte y querer mejorar más y más.</p>
+    <p>En un futuro me gustaria poder aprender Ilustración y Animación, espero pronto cumplir ese sueño ;3</p>
+  </section>
+
+  <section class="section card">
+    <div class="window-title">¿QUE ME GUSTA?</div>
+    <h2>¿Que me Gusta?</h2>
+    <p>Soy una persona de gustos diversos y con una inclinación muy fuerte a obsesionarse con lo que le gusta. Como a todos, Amo el Arte en todas sus presentaciones y me encanta la Lectura, aunque si quieres una lista precisa...</p>
+    <h2>ADORO:</h2>
+    <p>-Dibujar</p>
+    <p>-Leer</p>
+    <p>-Jugar videojuegos</p>
+    <p>-Cocinar comidas Saladas</p>
+    <p>-Los Videos de Terror</p>
+    <p>-A mi gatito Cookie</p>
+    <p>-Las Hadas</p>
+    <p>-Y a la hermosa persona que es mi Novio.</p>
+    <p>-Adoro el Amor.</p>
+  </section>
+
+  <section class="section card">
+    <div class="window-title">NSFW</div>
+    <h2>¿NSFW?</h2>
+    <p>SIIIII!!!</p>
+    <p>En gran parte suelo dibujar desnudos y me encanta, no me incomoda dibujar situaciones subidas de tono.</p>
+    <h2>¿Por que?</h2>
+    <p>Me encanta dibujar la desnudez humana, y usualmente los dibujos Nsfw representan actos con pasión.</p>
+    <p>Esa clase de arte me ayuda en mis practicas de anatomía y poses, asi que no me disgusta.</p>
+    <p>:3</p>
+  </section>
+
+  <section class="section card">
+    <div class="window-title">¿QUE DIBUJO?</div>
+    <h2>SI DIBUJO✔️!</h2>
+    <p>♡NSFW✔️</p>
+    <p>♡SHIPS✔️</p>
+    <p>♡OC'S✔️</p>
+    <p>♡FANARTS✔️</p>
+    <p>♡FURRYS✔️</p>
+    <p>♡GORE ✔️</p>
+    <br>
+    <h2>NO DIBUJO×❌️</h2>
+    <p>×GORE❌️</p>
+    <p>×ARMADURAS❌️</p>
+    <p>×ROBOTS/MECHAS❌️</p>
+    <p>×COSAS SENSIBLES❌️</p>
+    <p>×LOLICON/SHOTACOON❌️</p>
+    <p>Por favor respete las cosas que no dibujo!!!</p>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="card">
+      <div class="window-title">GALLERY</div>
+      <div class="grid">
+        <div class="art"><img src="art1.png" alt="Artwork 1"></div>
+        <div class="art"><img src="art2.png" alt="Artwork 2"></div>
+        <div class="art"><img src="art3.png" alt="Artwork 3"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section card" id="commissions">
+    <div class="window-title">COMMISSIONS</div>
+    <h2>Commissions Status: OPEN</h2>
+    <p>COMISIONES ABIERTAS SIEMPRE QUE HAYA LUGAR!</p>
+    <p>En caso de no haber lugar se le avisara.</p>
+    <a class="btn" href="https://x.com/PoyoGuy">Comisioname!</a>
+  </section>
+
+  <section class="section card" id="links">
+    <div class="window-title">REDES SOCIALES</div>
+    <h2>Estas son mis redes</h2>
+    <p>Twitter / X </p>
+    <a class="btn" href="https://x.com/PoyoGuy">Twitter / X</a>
+  </section>
+
+  <footer>
+    PoyoGuy!
+  </footer>
+
+</div>
+
+<a href="https://x.com/itsbynyko"
+   target="_blank"
+   class="watermark">
+
+    <span>
+        Web por:<br>
+        <strong>ItsByNyko</strong>
+    </span>
+
+    <img src="Itsbynyko_logo.png" alt="Logo">
+
+</a>
+
+</body>
+</html>
